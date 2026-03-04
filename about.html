@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamour MUA - Tentang Kami</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(183, 110, 121, 0.1);
+        }
+        .rose-gold-text {
+            color: #b76e79;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navbar Container -->
+    <div id="navbar"></div>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-16 px-4 bg-[#f4dcd6]">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl md:text-6xl font-bold text-gray-800 mb-4">Tentang Glamour MUA</h1>
+            <div class="w-24 h-1 bg-[#b76e79] mx-auto mb-6"></div>
+            <p class="text-xl text-gray-700 italic">
+                "Kecantikan sejati adalah ketika Anda merasa percaya diri dengan diri sendiri"
+            </p>
+        </div>
+    </section>
+
+    <!-- Profil MUA Section -->
+    <section class="py-20 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <!-- Foto Profil (Placeholder) -->
+                <div class="md:w-1/2">
+                    <div class="relative">
+                        <img src="/assets/images/about-profile.jpg" 
+                             alt="Sarah Wijaya - Founder & Senior MUA" 
+                             class="w-full h-auto rounded-2xl shadow-2xl">
+                        <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-[#b76e79] rounded-full -z-10"></div>
+                        <div class="absolute -top-4 -left-4 w-24 h-24 border-4 border-[#b76e79] rounded-full -z-10"></div>
+                    </div>
+                </div>
+
+                <!-- Bio -->
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Sarah Wijaya</h2>
+                    <p class="text-xl text-[#b76e79] mb-6">Founder & Senior Makeup Artist</p>
+                    <div class="space-y-4 text-gray-600 leading-relaxed">
+                        <p>
+                            Dengan pengalaman lebih dari 10 tahun di industri kecantikan, Sarah telah membantu ratusan klien tampil memukau di hari spesial mereka. Lulusan Makeup Artistry dari Jakarta Institute of Beauty, Sarah menggabungkan teknik klasik dengan tren modern untuk menciptakan look yang timeless.
+                        </p>
+                        <p>
+                            Filosofi Sarah adalah bahwa makeup bukan untuk mengubah diri Anda, tetapi untuk meningkatkan kepercayaan diri dan menonjolkan kecantikan alami yang sudah Anda miliki. Setiap klien mendapatkan pendekatan personal untuk memastikan hasil yang sesuai dengan kepribadian dan keinginan mereka.
+                        </p>
+                    </div>
+
+                    <!-- Statistik -->
+                    <div class="grid grid-cols-3 gap-4 mt-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-[#b76e79]">500+</div>
+                            <div class="text-sm text-gray-500">Klien Bahagia</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-[#b76e79]">10+</div>
+                            <div class="text-sm text-gray-500">Tahun Pengalaman</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-[#b76e79]">50+</div>
+                            <div class="text-sm text-gray-500">Wedding/Year</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visi Misi -->
+    <section class="py-20 px-4 bg-[#f4dcd6]">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Visi -->
+                <div class="bg-white p-10 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 bg-[#b76e79] rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-eye text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-4">Visi Kami</h3>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        Menjadi rumah kecantikan terdepan di Indonesia yang memberdayakan wanita untuk merasa percaya diri melalui seni rias berkualitas tinggi dan pelayanan yang personal.
+                    </p>
+                </div>
+
+                <!-- Misi -->
+                <div class="bg-white p-10 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 bg-[#b76e79] rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-bullseye text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-4">Misi Kami</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79] mt-1"></i>
+                            <span>Menggunakan produk berkualitas premium yang aman untuk semua jenis kulit</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79] mt-1"></i>
+                            <span>Memberikan edukasi perawatan kulit dan makeup kepada setiap klien</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79] mt-1"></i>
+                            <span>Terus mengupdate skill dan teknik mengikuti perkembangan industri</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79] mt-1"></i>
+                            <span>Menciptakan pengalaman rias yang nyaman dan menyenangkan</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Container -->
+    <div id="footer"></div>
+
+    <!-- Script untuk load komponen -->
+    <script src="js/components.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamour MUA - Gallery</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(183, 110, 121, 0.1);
+        }
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-rows: 10px;
+            gap: 20px;
+        }
+        .masonry-item {
+            grid-row-end: span var(--row-span, 30);
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            background: linear-gradient(135deg, #f4dcd6 0%, #b76e79 100%); /* Fallback color jika gambar gagal */
+            min-height: 200px; /* Minimal tinggi untuk placeholder */
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        /* Style untuk gambar placeholder */
+        .img-placeholder {
+            background: linear-gradient(135deg, #f4dcd6 0%, #b76e79 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 20px;
+        }
+        .img-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navbar Container -->
+    <div id="navbar"></div>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-16 px-4 bg-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl md:text-6xl font-bold text-gray-800 mb-4">Portfolio</h1>
+            <div class="w-24 h-1 bg-[#b76e79] mx-auto mb-6"></div>
+            <p class="text-xl text-gray-600">
+                Koleksi hasil karya terbaik kami untuk berbagai acara spesial
+            </p>
+        </div>
+    </section>
+
+    <!-- Filter Gallery -->
+    <section class="px-4 pb-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn active px-6 py-2 rounded-full bg-[#b76e79] text-white transition-all duration-300" data-filter="all">Semua</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-[#f4dcd6] text-gray-700 hover:bg-[#b76e79] hover:text-white transition-all duration-300" data-filter="wedding">Wedding</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-[#f4dcd6] text-gray-700 hover:bg-[#b76e79] hover:text-white transition-all duration-300" data-filter="prewedding">Pre-wedding</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-[#f4dcd6] text-gray-700 hover:bg-[#b76e79] hover:text-white transition-all duration-300" data-filter="party">Party</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-[#f4dcd6] text-gray-700 hover:bg-[#b76e79] hover:text-white transition-all duration-300" data-filter="editorial">Editorial</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Masonry -->
+    <section class="px-4 pb-24">
+        <div class="max-w-7xl mx-auto">
+            <div class="masonry-grid" id="gallery-grid">
+                <!-- Item 1 - Wedding -->
+                <div class="masonry-item gallery-item" data-category="wedding" style="--row-span: 35;">
+                    <img src="assets/gallery/wedding-1.jpg" 
+                         alt="Wedding Makeup"
+                         onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg'; this.classList.add('img-placeholder');">
+                    <div class="gallery-overlay">
+                        <h3 class="text-xl font-bold">Classic Bridal</h3>
+                        <p class="text-sm">Wedding • 2024</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 - Prewedding -->
+                <div class="masonry-item gallery-item" data-category="prewedding" style="--row-span: 30;">
+                    <img src="assets/gallery/prewedding-1.jpg" 
+                         alt="Prewedding Makeup"
+                         onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg'; this.classList.add('img-placeholder');">
+                    <div class="gallery-overlay">
+                        <h3 class="text-xl font-bold">Romantic Couple</h3>
+                        <p class="text-sm">Pre-wedding • 2024</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 - Party -->
+                <div class="masonry-item gallery-item" data-category="party" style="--row-span: 32;">
+                    <img src="assets/gallery/party-1.jpg" 
+                         alt="Party Makeup"
+                         onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg'; this.classList.add('img-placeholder');">
+                    <div class="gallery-overlay">
+                        <h3 class="text-xl font-bold">Glam Night Out</h3>
+                        <p class="text-sm">Party • 2023</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 - Editorial -->
+                <div class="masonry-item gallery-item" data-category="editorial" style="--row-span: 38;">
+                    <img src="assets/gallery/editorial-1.jpg" 
+                         alt="Editorial Makeup"
+                         onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg'; this.classList.add('img-placeholder');">
+                    <div class="gallery-overlay">
+                        <h3 class="text-xl font-bold">Avant Garde</h3>
+                        <p class="text-sm">Editorial • 2023</p>
+                    </div>
+                </div>
+
+                <!-- Item 5 - Wedding -->
+                <div class="masonry-item gallery-item" data-category="wedding" style="--row-span: 33;">
+                    <img src="assets/gallery/wedding-2.jpg" 
+                         alt="Bridal Makeup"
+                         onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg'; this.classList.add('img-placeholder');">
+                    <div class="gallery-overlay">
+                        <h3 class="text-xl font-bold">Soft Glam Bride</h3>
+                        <p class="text-sm">Wedding • 2024</p>
+                    </div>
+                </div>
+
+                <!-- Item 6 - Party -->
+                <div class="masonry-item gallery-item" data-category="party" style="--row-span: 31;">
+                    <img src="assets/gallery/party-2.jpg" 
+                         alt="Graduation Makeup"
+                         onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg'; this.classList.add('img-placeholder');">
+                    <div class="gallery-overlay">
+                        <h3 class="text-xl font-bold">Graduation Glow</h3>
+                        <p class="text-sm">Party • 2023</p>
+                    </div>
+                </div>
+
+                <!-- Item 7 - Prewedding -->
+                <div class="masonry-item gallery-item" data-category="prewedding" style="--row-span: 36;">
+                    <img src="assets/gallery/prewedding-2.jpg" 
+                         alt="Engagement Makeup"
+                         onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg'; this.classList.add('img-placeholder');">
+                    <div class="gallery-overlay">
+                        <h3 class="text-xl font-bold">Engagement Shoot</h3>
+                        <p class="text-sm">Pre-wedding • 2024</p>
+                    </div>
+                </div>
+
+                <!-- Item 8 - Editorial -->
+                <div class="masonry-item gallery-item" data-category="editorial" style="--row-span: 34;">
+                    <img src="assets/gallery/editorial-2.jpg" 
+                         alt="Fashion Makeup"
+                         onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg'; this.classList.add('img-placeholder');">
+                    <div class="gallery-overlay">
+                        <h3 class="text-xl font-bold">Fashion Week</h3>
+                        <p class="text-sm">Editorial • 2023</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Container -->
+    <div id="footer"></div>
+
+    <!-- Script untuk load komponen -->
+    <script src="js/components.js"></script>
+    <script>
+        // Filter Gallery
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active button
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-[#b76e79]', 'text-white');
+                        btn.classList.add('bg-[#f4dcd6]', 'text-gray-700');
+                    });
+                    this.classList.add('active', 'bg-[#b76e79]', 'text-white');
+                    this.classList.remove('bg-[#f4dcd6]', 'text-gray-700');
+
+                    // Filter items
+                    const filterValue = this.getAttribute('data-filter');
+                    galleryItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Global error handling untuk semua gambar
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    console.warn('Gambar gagal dimuat:', this.src);
+                    // Placeholder sudah di-handle oleh onerror di masing-masing img
+                });
+            });
+        });
+    </script>
+</body>
+</html>

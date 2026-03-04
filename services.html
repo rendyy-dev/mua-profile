@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamour MUA - Layanan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(183, 110, 121, 0.1);
+        }
+        .pricing-card {
+            transition: all 0.3s ease;
+        }
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 40px -15px rgba(183, 110, 121, 0.3);
+        }
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #b76e79;
+            color: white;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navbar Container -->
+    <div id="navbar"></div>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-16 px-4 bg-gradient-to-b from-[#f4dcd6] to-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl md:text-6xl font-bold text-gray-800 mb-4">Paket Layanan</h1>
+            <div class="w-24 h-1 bg-[#b76e79] mx-auto mb-6"></div>
+            <p class="text-xl text-gray-600">
+                Pilih paket yang sesuai dengan kebutuhan Anda. Semua menggunakan produk premium dan dikerjakan oleh MUA profesional.
+            </p>
+        </div>
+    </section>
+
+    <!-- Pricing Tables -->
+    <section class="py-16 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-0">
+                <!-- Silver Package -->
+                <div class="pricing-card bg-white rounded-2xl shadow-xl p-8 relative md:rounded-r-none md:shadow-2xl">
+                    <h3 class="text-3xl font-bold text-center text-gray-800 mb-2">Silver</h3>
+                    <div class="text-center mb-6">
+                        <span class="text-5xl font-bold text-[#b76e79]">Rp 1.5J</span>
+                        <span class="text-gray-500">/paket</span>
+                    </div>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">Trial Makeup (1x)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">Makeup Akad & Resepsi</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">1x Touch Up</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">Produk Lokal Premium</span>
+                        </div>
+                        <div class="flex items-center gap-3 opacity-50">
+                            <i class="fa-solid fa-xmark text-gray-400"></i>
+                            <span class="text-gray-400">False Lashes Premium</span>
+                        </div>
+                        <div class="flex items-center gap-3 opacity-50">
+                            <i class="fa-solid fa-xmark text-gray-400"></i>
+                            <span class="text-gray-400">Hair Do</span>
+                        </div>
+                        <div class="flex items-center gap-3 opacity-50">
+                            <i class="fa-solid fa-xmark text-gray-400"></i>
+                            <span class="text-gray-400">Assisten MUA</span>
+                        </div>
+                    </div>
+
+                    <a href="contact.html" 
+                       class="block w-full text-center border-2 border-[#b76e79] text-[#b76e79] hover:bg-[#b76e79] hover:text-white py-3 rounded-full font-semibold transition-all duration-300">
+                        Pilih Paket
+                    </a>
+                </div>
+
+                <!-- Gold Package (Popular) -->
+                <div class="pricing-card bg-white rounded-2xl shadow-2xl p-8 relative transform scale-105 z-10 border-2 border-[#b76e79]">
+                    <div class="popular-badge">MOST POPULAR</div>
+                    <h3 class="text-3xl font-bold text-center text-gray-800 mb-2">Gold</h3>
+                    <div class="text-center mb-6">
+                        <span class="text-5xl font-bold text-[#b76e79]">Rp 2.8J</span>
+                        <span class="text-gray-500">/paket</span>
+                    </div>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">Trial Makeup (2x)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">Makeup Akad & Resepsi</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">2x Touch Up</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">Produk International</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">False Lashes Premium</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">Hair Do Sederhana</span>
+                        </div>
+                        <div class="flex items-center gap-3 opacity-50">
+                            <i class="fa-solid fa-xmark text-gray-400"></i>
+                            <span class="text-gray-400">Assisten MUA</span>
+                        </div>
+                    </div>
+
+                    <a href="contact.html" 
+                       class="block w-full text-center bg-[#b76e79] hover:bg-[#9e5a63] text-white py-3 rounded-full font-semibold transition-all duration-300">
+                        Pilih Paket
+                    </a>
+                </div>
+
+                <!-- Diamond Package -->
+                <div class="pricing-card bg-white rounded-2xl shadow-xl p-8 relative md:rounded-l-none md:shadow-2xl">
+                    <h3 class="text-3xl font-bold text-center text-gray-800 mb-2">Diamond</h3>
+                    <div class="text-center mb-6">
+                        <span class="text-5xl font-bold text-[#b76e79]">Rp 4.5J</span>
+                        <span class="text-gray-500">/paket</span>
+                    </div>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">Trial Makeup (Unlimited)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">Makeup Akad & Resepsi</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">Unlimited Touch Up</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">Produk Luxury Brand</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">False Lashes Designer</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">Hair Do Professional</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-[#b76e79]"></i>
+                            <span class="text-gray-600">1 Assisten MUA</span>
+                        </div>
+                    </div>
+
+                    <a href="contact.html" 
+                       class="block w-full text-center border-2 border-[#b76e79] text-[#b76e79] hover:bg-[#b76e79] hover:text-white py-3 rounded-full font-semibold transition-all duration-300">
+                        Pilih Paket
+                    </a>
+                </div>
+            </div>
+
+            <!-- Catatan Tambahan -->
+            <div class="mt-16 text-center text-gray-500 text-sm">
+                <p>* Harga sudah termasuk perjalanan dalam kota (Jabodetabek)</p>
+                <p>* Biaya transportasi luar kota dikenakan tambahan</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Services -->
+    <section class="py-20 px-4 bg-[#f4dcd6]">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Layanan Tambahan</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <i class="fa-solid fa-users text-3xl text-[#b76e79] mb-3"></i>
+                    <h3 class="font-bold text-lg mb-2">MUA for Mom</h3>
+                    <p class="text-gray-600">Rp 500k</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <i class="fa-solid fa-child text-3xl text-[#b76e79] mb-3"></i>
+                    <h3 class="font-bold text-lg mb-2">MUA for Bridesmaid</h3>
+                    <p class="text-gray-600">Rp 400k/orang</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <i class="fa-solid fa-clock text-3xl text-[#b76e79] mb-3"></i>
+                    <h3 class="font-bold text-lg mb-2">Overtime</h3>
+                    <p class="text-gray-600">Rp 200k/jam</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <i class="fa-solid fa-car text-3xl text-[#b76e79] mb-3"></i>
+                    <h3 class="font-bold text-lg mb-2">Transport Luar Kota</h3>
+                    <p class="text-gray-600">Rp 500k + Akomodasi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Container -->
+    <div id="footer"></div>
+
+    <!-- Script untuk load komponen -->
+    <script src="js/components.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamour MUA - Home</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(183, 110, 121, 0.1);
+        }
+        .hero-overlay {
+            background: linear-gradient(90deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.2) 100%);
+        }
+        .rose-gold-text {
+            color: #b76e79;
+        }
+        .rose-gold-bg {
+            background-color: #b76e79;
+        }
+        .rose-gold-border {
+            border-color: #b76e79;
+        }
+        .soft-cream-bg {
+            background-color: #f4dcd6;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navbar Container -->
+    <div id="navbar"></div>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image dengan Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="/assets/images/hero-bg.jpg" 
+                 alt="Makeup Background" 
+                 class="w-full h-full object-cover">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+
+        <!-- Konten Hero -->
+        <div class="relative z-10 text-center text-white px-4 max-w-5xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight animate-fade-in">
+                Seni Rias untuk <span class="text-[#b76e79]">Momen Berharga</span> Anda
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 font-light max-w-3xl mx-auto">
+                Wujudkan kecantikan alami Anda dengan sentuhan profesional untuk hari spesial
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" 
+                   class="bg-[#b76e79] hover:bg-[#9e5a63] text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    Reservasi Sekarang
+                </a>
+                <a href="gallery.html" 
+                   class="border-2 border-white hover:bg-white hover:text-[#b76e79] text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300">
+                    Lihat Portfolio
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
+            <i class="fa-solid fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Ringkasan Layanan -->
+    <section class="py-24 px-4 bg-[#f4dcd6]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Layanan Premium Kami</h2>
+                <div class="w-24 h-1 bg-[#b76e79] mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Wedding Makeup -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 text-center group">
+                    <div class="w-20 h-20 bg-[#f4dcd6] rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-[#b76e79] transition-colors duration-300">
+                        <i class="fa-solid fa-heart text-3xl text-[#b76e79] group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Wedding Makeup</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Riasan pengantin yang timeless dengan produk premium dan tahan lama untuk hari bahagia Anda
+                    </p>
+                </div>
+
+                <!-- Pre-wedding -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 text-center group">
+                    <div class="w-20 h-20 bg-[#f4dcd6] rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-[#b76e79] transition-colors duration-300">
+                        <i class="fa-solid fa-camera text-3xl text-[#b76e79] group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Pre-wedding</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Tampil sempurna di setiap frame dengan makeup yang fotogenik untuk sesi foto pre-wedding
+                    </p>
+                </div>
+
+                <!-- Party Makeup -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 text-center group">
+                    <div class="w-20 h-20 bg-[#f4dcd6] rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-[#b76e79] transition-colors duration-300">
+                        <i class="fa-solid fa-champagne-glasses text-3xl text-[#b76e79] group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Party Makeup</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Glamour look untuk pesta, graduation, atau acara spesial lainnya dengan sentuhan modern
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 px-4 bg-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Siap Tampil Memukau?</h2>
+            <p class="text-xl text-gray-600 mb-10">
+                Konsultasi gratis dengan makeup artist profesional kami untuk mendapatkan look yang sesuai dengan kepribadian Anda
+            </p>
+            <a href="contact.html" 
+               class="inline-block bg-[#b76e79] hover:bg-[#9e5a63] text-white px-12 py-5 rounded-full text-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg">
+                <i class="fa-brands fa-whatsapp mr-2"></i>
+                Chat via WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer Container -->
+    <div id="footer"></div>
+
+    <!-- Script untuk load komponen -->
+    <script src="js/components.js"></script>
+    <script>
+        // Animasi fade-in untuk hero
+        document.addEventListener('DOMContentLoaded', function() {
+            const heroContent = document.querySelector('.animate-fade-in');
+            if(heroContent) {
+                heroContent.style.opacity = '0';
+                heroContent.style.transition = 'opacity 1.5s ease-in-out';
+                setTimeout(() => {
+                    heroContent.style.opacity = '1';
+                }, 300);
+            }
+        });
+    </script>
+</body>
+</html>

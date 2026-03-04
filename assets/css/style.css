@@ -1,0 +1,11 @@
+/* assets/css/style.css - Tambahan jika diperlukan */
+.image-placeholder {
+    background: linear-gradient(135deg, #f4dcd6 0%, #b76e79 100%);
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 1rem;
+}
