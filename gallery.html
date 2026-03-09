@@ -10,10 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- Masonry Library -->
-    <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
-    <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
-    
+
     <style>
         * {
             font-family: 'Poppins', sans-serif;
@@ -27,139 +24,179 @@
             -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(183, 110, 121, 0.1);
         }
-        
-        /* Pinterest-style Masonry Grid */
-        .grid-masonry {
+
+        /* =============================================
+           PINTEREST-STYLE MASONRY — CSS COLUMNS APPROACH
+           Lebih reliable di mobile daripada JS Masonry
+        ============================================= */
+        .gallery-masonry {
+            column-count: 3;
+            column-gap: 16px;
             width: 100%;
-            margin: 0 auto;
         }
-        
-        .grid-sizer,
+
+        /* Tablet */
+        @media (max-width: 1024px) {
+            .gallery-masonry {
+                column-count: 2;
+                column-gap: 12px;
+            }
+        }
+
+        /* Mobile — 2 kolom seperti Pinterest */
+        @media (max-width: 640px) {
+            .gallery-masonry {
+                column-count: 2;
+                column-gap: 8px;
+            }
+        }
+
         .grid-item {
-            width: 33.333%;
+            break-inside: avoid;
+            margin-bottom: 16px;
+            display: inline-block; /* penting agar column flow benar */
+            width: 100%;
         }
-        
-        .grid-item {
-            margin-bottom: 20px;
-            float: left;
-            padding: 0 10px;
+
+        @media (max-width: 640px) {
+            .grid-item {
+                margin-bottom: 8px;
+            }
         }
-        
+
         .grid-item-content {
             position: relative;
             overflow: hidden;
             border-radius: 1rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
             transition: all 0.3s ease;
             background: linear-gradient(135deg, #f4dcd6 0%, #b76e79 100%);
+            cursor: pointer;
         }
-        
+
+        @media (max-width: 640px) {
+            .grid-item-content {
+                border-radius: 0.75rem;
+            }
+        }
+
         .grid-item-content:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 25px 30px -12px rgba(183, 110, 121, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px rgba(183, 110, 121, 0.25);
         }
-        
+
         .grid-item-content img {
             width: 100%;
             height: auto;
             display: block;
             transition: transform 0.5s ease;
         }
-        
+
         .grid-item-content:hover img {
             transform: scale(1.05);
         }
-        
+
         /* Overlay info */
         .grid-item-info {
             position: absolute;
             bottom: 0;
             left: 0;
             right: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
             color: white;
-            padding: 20px;
+            padding: 16px 12px 12px;
             opacity: 0;
             transition: opacity 0.3s ease;
         }
-        
+
+        @media (max-width: 640px) {
+            .grid-item-info {
+                opacity: 1; /* Selalu tampil di mobile karena tidak ada hover */
+                padding: 10px 8px 8px;
+            }
+            .grid-item-info h3 {
+                font-size: 0.7rem;
+            }
+            .grid-item-info p {
+                display: none; /* sembunyikan subtitle di mobile agar tidak sesak */
+            }
+        }
+
         .grid-item-content:hover .grid-item-info {
             opacity: 1;
         }
-        
+
         /* Category badge */
         .category-badge {
             position: absolute;
-            top: 15px;
-            right: 15px;
+            top: 10px;
+            right: 10px;
             background: rgba(183, 110, 121, 0.9);
             color: white;
-            padding: 5px 12px;
+            padding: 3px 10px;
             border-radius: 20px;
-            font-size: 0.75rem;
+            font-size: 0.65rem;
             font-weight: 600;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
             backdrop-filter: blur(4px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255,255,255,0.2);
             z-index: 10;
         }
-        
-        /* Responsive breakpoints */
-        @media (max-width: 1024px) {
-            .grid-sizer,
-            .grid-item {
-                width: 50%;
-            }
-        }
-        
+
         @media (max-width: 640px) {
-            .grid-sizer,
-            .grid-item {
-                width: 100%;
-                padding: 0 5px;
-            }
-            .grid-item {
-                margin-bottom: 15px;
+            .category-badge {
+                font-size: 0.55rem;
+                padding: 2px 7px;
+                top: 6px;
+                right: 6px;
             }
         }
-        
-        /* Loading animation */
-        .grid-item-content {
-            opacity: 0;
-            animation: fadeIn 0.5s ease forwards;
-        }
-        
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-            }
-        }
-        
-        /* Style untuk gambar placeholder */
+
+        /* Image placeholder */
         .img-placeholder {
             background: linear-gradient(135deg, #f4dcd6 0%, #b76e79 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 1.2rem;
             text-align: center;
-            padding: 40px 20px;
-            min-height: 200px;
+            padding: 30px 15px;
+            min-height: 150px;
         }
-        
+
         .img-placeholder i {
-            font-size: 3rem;
-            margin-bottom: 10px;
+            font-size: 2.5rem;
+            margin-bottom: 8px;
             opacity: 0.8;
+            display: block;
         }
-        
-        /* Filter buttons animation */
+
+        /* Fade in animation */
+        .grid-item-content {
+            animation: fadeInUp 0.4s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Staggered delay */
+        .grid-item:nth-child(2)  .grid-item-content { animation-delay: 0.05s; }
+        .grid-item:nth-child(3)  .grid-item-content { animation-delay: 0.10s; }
+        .grid-item:nth-child(4)  .grid-item-content { animation-delay: 0.15s; }
+        .grid-item:nth-child(5)  .grid-item-content { animation-delay: 0.20s; }
+        .grid-item:nth-child(6)  .grid-item-content { animation-delay: 0.25s; }
+        .grid-item:nth-child(7)  .grid-item-content { animation-delay: 0.30s; }
+        .grid-item:nth-child(8)  .grid-item-content { animation-delay: 0.35s; }
+
+        /* Filter buttons */
         .filter-btn {
             position: relative;
             overflow: hidden;
         }
-        
+
         .filter-btn::after {
             content: '';
             position: absolute;
@@ -171,19 +208,19 @@
             background: #b76e79;
             transition: width 0.3s ease;
         }
-        
+
         .filter-btn:hover::after,
         .filter-btn.active::after {
             width: 50%;
         }
-        
-        /* Load more button */
+
+        /* Load more */
         .load-more-btn {
             position: relative;
             overflow: hidden;
             transition: all 0.3s ease;
         }
-        
+
         .load-more-btn::before {
             content: '';
             position: absolute;
@@ -196,43 +233,46 @@
             transform: translate(-50%, -50%);
             transition: width 0.6s ease, height 0.6s ease;
         }
-        
+
         .load-more-btn:hover::before {
             width: 300px;
             height: 300px;
         }
-        
-        /* Infinite scroll loading indicator */
+
+        /* Loading spinner */
         .loading-spinner {
             display: none;
             text-align: center;
             padding: 40px 0;
         }
-        
+
         .loading-spinner.active {
             display: block;
         }
-        
+
         .spinner {
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
             border: 3px solid #f4dcd6;
             border-top: 3px solid #b76e79;
             border-radius: 50%;
             animation: spin 1s linear infinite;
             margin: 0 auto;
         }
-        
+
         @keyframes spin {
-            0% { transform: rotate(0deg); }
+            0%   { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-        
-        /* Masonry clearfix */
-        .grid-masonry:after {
-            content: '';
-            display: block;
-            clear: both;
+
+        /* Hidden items */
+        .grid-item.hidden {
+            display: none;
+        }
+
+        /* Filter transition */
+        .grid-item.filtered-out {
+            display: none;
         }
     </style>
 </head>
@@ -240,7 +280,7 @@
     <!-- Navbar Container -->
     <div id="navbar"></div>
 
-    <!-- Page Header dengan efek parallax ringan -->
+    <!-- Page Header -->
     <section class="pt-32 pb-16 px-4 relative overflow-hidden">
         <div class="absolute inset-0 opacity-5">
             <div class="absolute top-0 left-0 w-64 h-64 bg-[#b76e79] rounded-full filter blur-3xl"></div>
@@ -255,44 +295,41 @@
         </div>
     </section>
 
-    <!-- Filter Gallery dengan counter -->
+    <!-- Filter Gallery -->
     <section class="px-4 pb-8">
         <div class="max-w-7xl mx-auto">
-            <div class="flex flex-wrap justify-center gap-3 mb-8">
-                <button class="filter-btn active px-6 py-3 rounded-full bg-[#b76e79] text-white font-medium transition-all duration-300 shadow-md hover:shadow-lg" data-filter="all">
-                    Semua <span class="ml-2 px-2 py-0.5 bg-white bg-opacity-20 rounded-full text-sm" id="count-all">24</span>
+            <div class="flex flex-wrap justify-center gap-2 md:gap-3 mb-8">
+                <button class="filter-btn active px-5 py-2.5 md:px-6 md:py-3 rounded-full bg-[#b76e79] text-white font-medium transition-all duration-300 shadow-md hover:shadow-lg text-sm md:text-base" data-filter="all">
+                    Semua <span class="ml-1 px-2 py-0.5 bg-white bg-opacity-20 rounded-full text-xs" id="count-all">24</span>
                 </button>
-                <button class="filter-btn px-6 py-3 rounded-full bg-[#f4dcd6] text-gray-700 hover:bg-[#b76e79] hover:text-white transition-all duration-300 font-medium shadow-md hover:shadow-lg" data-filter="wedding">
-                    Wedding <span class="ml-2 px-2 py-0.5 bg-gray-200 bg-opacity-50 rounded-full text-sm" id="count-wedding">8</span>
+                <button class="filter-btn px-5 py-2.5 md:px-6 md:py-3 rounded-full bg-[#f4dcd6] text-gray-700 hover:bg-[#b76e79] hover:text-white transition-all duration-300 font-medium shadow-md hover:shadow-lg text-sm md:text-base" data-filter="wedding">
+                    Wedding <span class="ml-1 px-2 py-0.5 bg-gray-200 bg-opacity-50 rounded-full text-xs" id="count-wedding">8</span>
                 </button>
-                <button class="filter-btn px-6 py-3 rounded-full bg-[#f4dcd6] text-gray-700 hover:bg-[#b76e79] hover:text-white transition-all duration-300 font-medium shadow-md hover:shadow-lg" data-filter="prewedding">
-                    Pre-wedding <span class="ml-2 px-2 py-0.5 bg-gray-200 bg-opacity-50 rounded-full text-sm" id="count-prewedding">6</span>
+                <button class="filter-btn px-5 py-2.5 md:px-6 md:py-3 rounded-full bg-[#f4dcd6] text-gray-700 hover:bg-[#b76e79] hover:text-white transition-all duration-300 font-medium shadow-md hover:shadow-lg text-sm md:text-base" data-filter="prewedding">
+                    Pre-wedding <span class="ml-1 px-2 py-0.5 bg-gray-200 bg-opacity-50 rounded-full text-xs" id="count-prewedding">6</span>
                 </button>
-                <button class="filter-btn px-6 py-3 rounded-full bg-[#f4dcd6] text-gray-700 hover:bg-[#b76e79] hover:text-white transition-all duration-300 font-medium shadow-md hover:shadow-lg" data-filter="party">
-                    Party <span class="ml-2 px-2 py-0.5 bg-gray-200 bg-opacity-50 rounded-full text-sm" id="count-party">5</span>
+                <button class="filter-btn px-5 py-2.5 md:px-6 md:py-3 rounded-full bg-[#f4dcd6] text-gray-700 hover:bg-[#b76e79] hover:text-white transition-all duration-300 font-medium shadow-md hover:shadow-lg text-sm md:text-base" data-filter="party">
+                    Party <span class="ml-1 px-2 py-0.5 bg-gray-200 bg-opacity-50 rounded-full text-xs" id="count-party">5</span>
                 </button>
-                <button class="filter-btn px-6 py-3 rounded-full bg-[#f4dcd6] text-gray-700 hover:bg-[#b76e79] hover:text-white transition-all duration-300 font-medium shadow-md hover:shadow-lg" data-filter="editorial">
-                    Editorial <span class="ml-2 px-2 py-0.5 bg-gray-200 bg-opacity-50 rounded-full text-sm" id="count-editorial">5</span>
+                <button class="filter-btn px-5 py-2.5 md:px-6 md:py-3 rounded-full bg-[#f4dcd6] text-gray-700 hover:bg-[#b76e79] hover:text-white transition-all duration-300 font-medium shadow-md hover:shadow-lg text-sm md:text-base" data-filter="editorial">
+                    Editorial <span class="ml-1 px-2 py-0.5 bg-gray-200 bg-opacity-50 rounded-full text-xs" id="count-editorial">5</span>
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- Gallery Masonry - Pinterest Style -->
-    <section class="px-4 pb-16">
+    <!-- Gallery Masonry - Pinterest Style (CSS Columns) -->
+    <section class="px-3 md:px-4 pb-16">
         <div class="max-w-7xl mx-auto">
-            <!-- Grid Container untuk Masonry -->
-            <div class="grid-masonry" id="gallery-grid">
-                <!-- Grid Sizer untuk Masonry -->
-                <div class="grid-sizer"></div>
-                
+            <div class="gallery-masonry" id="gallery-grid">
+
                 <!-- Wedding Images (8 items) -->
                 <div class="grid-item" data-category="wedding">
                     <div class="grid-item-content">
                         <span class="category-badge">Wedding</span>
-                        <img src="assets/gallery/wedding-1.jpg" 
+                        <img src="assets/gallery/wedding-1.jpg"
                              alt="Classic Bridal Makeup"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Classic Bridal</h3>
                             <p class="text-sm opacity-90">Elegant and timeless</p>
@@ -304,9 +341,9 @@
                 <div class="grid-item" data-category="wedding">
                     <div class="grid-item-content">
                         <span class="category-badge">Wedding</span>
-                        <img src="assets/gallery/wedding-2.jpg" 
+                        <img src="assets/gallery/wedding-2.jpg"
                              alt="Soft Glam Bride"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Soft Glam Bride</h3>
                             <p class="text-sm opacity-90">Natural glowing look</p>
@@ -318,9 +355,9 @@
                 <div class="grid-item" data-category="wedding">
                     <div class="grid-item-content">
                         <span class="category-badge">Wedding</span>
-                        <img src="assets/gallery/wedding-3.jpg" 
+                        <img src="assets/gallery/wedding-3.jpg"
                              alt="Traditional Bridal"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Traditional Bridal</h3>
                             <p class="text-sm opacity-90">Cultural elegance</p>
@@ -332,9 +369,9 @@
                 <div class="grid-item" data-category="wedding">
                     <div class="grid-item-content">
                         <span class="category-badge">Wedding</span>
-                        <img src="assets/gallery/wedding-4.jpg" 
+                        <img src="assets/gallery/wedding-4.jpg"
                              alt="Modern Bride"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Modern Bride</h3>
                             <p class="text-sm opacity-90">Contemporary chic</p>
@@ -346,9 +383,9 @@
                 <div class="grid-item" data-category="wedding">
                     <div class="grid-item-content">
                         <span class="category-badge">Wedding</span>
-                        <img src="assets/gallery/wedding-5.jpg" 
+                        <img src="assets/gallery/wedding-5.jpg"
                              alt="Glamorous Bride"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Glamorous Bride</h3>
                             <p class="text-sm opacity-90">Bold and stunning</p>
@@ -360,9 +397,9 @@
                 <div class="grid-item" data-category="wedding">
                     <div class="grid-item-content">
                         <span class="category-badge">Wedding</span>
-                        <img src="assets/gallery/wedding-6.jpg" 
+                        <img src="assets/gallery/wedding-6.jpg"
                              alt="Minimalist Bride"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Minimalist Bride</h3>
                             <p class="text-sm opacity-90">Less is more</p>
@@ -374,9 +411,9 @@
                 <div class="grid-item" data-category="wedding">
                     <div class="grid-item-content">
                         <span class="category-badge">Wedding</span>
-                        <img src="assets/gallery/wedding-7.jpg" 
+                        <img src="assets/gallery/wedding-7.jpg"
                              alt="Vintage Bride"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Vintage Bride</h3>
                             <p class="text-sm opacity-90">Old Hollywood glam</p>
@@ -388,9 +425,9 @@
                 <div class="grid-item" data-category="wedding">
                     <div class="grid-item-content">
                         <span class="category-badge">Wedding</span>
-                        <img src="assets/gallery/wedding-8.jpg" 
+                        <img src="assets/gallery/wedding-8.jpg"
                              alt="Beach Bride"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Beach Bride</h3>
                             <p class="text-sm opacity-90">Destination wedding</p>
@@ -403,9 +440,9 @@
                 <div class="grid-item" data-category="prewedding">
                     <div class="grid-item-content">
                         <span class="category-badge">Pre-wedding</span>
-                        <img src="assets/gallery/prewedding-1.jpg" 
+                        <img src="assets/gallery/prewedding-1.jpg"
                              alt="Romantic Couple"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Romantic Couple</h3>
                             <p class="text-sm opacity-90">Love in every shot</p>
@@ -417,9 +454,9 @@
                 <div class="grid-item" data-category="prewedding">
                     <div class="grid-item-content">
                         <span class="category-badge">Pre-wedding</span>
-                        <img src="assets/gallery/prewedding-2.jpg" 
+                        <img src="assets/gallery/prewedding-2.jpg"
                              alt="Engagement Shoot"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Engagement Shoot</h3>
                             <p class="text-sm opacity-90">Celebrating love</p>
@@ -431,9 +468,9 @@
                 <div class="grid-item" data-category="prewedding">
                     <div class="grid-item-content">
                         <span class="category-badge">Pre-wedding</span>
-                        <img src="assets/gallery/prewedding-3.jpg" 
+                        <img src="assets/gallery/prewedding-3.jpg"
                              alt="Outdoor Session"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Outdoor Session</h3>
                             <p class="text-sm opacity-90">Nature love story</p>
@@ -445,9 +482,9 @@
                 <div class="grid-item" data-category="prewedding">
                     <div class="grid-item-content">
                         <span class="category-badge">Pre-wedding</span>
-                        <img src="assets/gallery/prewedding-4.jpg" 
+                        <img src="assets/gallery/prewedding-4.jpg"
                              alt="Studio Session"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Studio Session</h3>
                             <p class="text-sm opacity-90">Perfect lighting</p>
@@ -459,9 +496,9 @@
                 <div class="grid-item" data-category="prewedding">
                     <div class="grid-item-content">
                         <span class="category-badge">Pre-wedding</span>
-                        <img src="assets/gallery/prewedding-5.jpg" 
+                        <img src="assets/gallery/prewedding-5.jpg"
                              alt="Cultural Theme"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Cultural Theme</h3>
                             <p class="text-sm opacity-90">Traditional love</p>
@@ -473,9 +510,9 @@
                 <div class="grid-item" data-category="prewedding">
                     <div class="grid-item-content">
                         <span class="category-badge">Pre-wedding</span>
-                        <img src="assets/gallery/prewedding-6.jpg" 
+                        <img src="assets/gallery/prewedding-6.jpg"
                              alt="Urban Style"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Urban Style</h3>
                             <p class="text-sm opacity-90">City love story</p>
@@ -488,9 +525,9 @@
                 <div class="grid-item" data-category="party">
                     <div class="grid-item-content">
                         <span class="category-badge">Party</span>
-                        <img src="assets/gallery/party-1.jpg" 
+                        <img src="assets/gallery/party-1.jpg"
                              alt="Glam Night Out"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Glam Night Out</h3>
                             <p class="text-sm opacity-90">Evening elegance</p>
@@ -502,9 +539,9 @@
                 <div class="grid-item" data-category="party">
                     <div class="grid-item-content">
                         <span class="category-badge">Party</span>
-                        <img src="assets/gallery/party-2.jpg" 
+                        <img src="assets/gallery/party-2.jpg"
                              alt="Graduation Glow"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Graduation Glow</h3>
                             <p class="text-sm opacity-90">Celebrate success</p>
@@ -516,9 +553,9 @@
                 <div class="grid-item" data-category="party">
                     <div class="grid-item-content">
                         <span class="category-badge">Party</span>
-                        <img src="assets/gallery/party-3.jpg" 
+                        <img src="assets/gallery/party-3.jpg"
                              alt="Birthday Glam"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Birthday Glam</h3>
                             <p class="text-sm opacity-90">Special day look</p>
@@ -530,9 +567,9 @@
                 <div class="grid-item" data-category="party">
                     <div class="grid-item-content">
                         <span class="category-badge">Party</span>
-                        <img src="assets/gallery/party-4.jpg" 
+                        <img src="assets/gallery/party-4.jpg"
                              alt="New Year Eve"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">New Year Eve</h3>
                             <p class="text-sm opacity-90">Sparkle and shine</p>
@@ -544,9 +581,9 @@
                 <div class="grid-item" data-category="party">
                     <div class="grid-item-content">
                         <span class="category-badge">Party</span>
-                        <img src="assets/gallery/party-5.jpg" 
+                        <img src="assets/gallery/party-5.jpg"
                              alt="Gala Dinner"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Gala Dinner</h3>
                             <p class="text-sm opacity-90">Red carpet ready</p>
@@ -559,9 +596,9 @@
                 <div class="grid-item" data-category="editorial">
                     <div class="grid-item-content">
                         <span class="category-badge">Editorial</span>
-                        <img src="assets/gallery/editorial-1.jpg" 
+                        <img src="assets/gallery/editorial-1.jpg"
                              alt="Avant Garde"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Avant Garde</h3>
                             <p class="text-sm opacity-90">Artistic expression</p>
@@ -573,9 +610,9 @@
                 <div class="grid-item" data-category="editorial">
                     <div class="grid-item-content">
                         <span class="category-badge">Editorial</span>
-                        <img src="assets/gallery/editorial-2.jpg" 
+                        <img src="assets/gallery/editorial-2.jpg"
                              alt="Fashion Week"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Fashion Week</h3>
                             <p class="text-sm opacity-90">Runway ready</p>
@@ -587,9 +624,9 @@
                 <div class="grid-item" data-category="editorial">
                     <div class="grid-item-content">
                         <span class="category-badge">Editorial</span>
-                        <img src="assets/gallery/editorial-3.jpg" 
+                        <img src="assets/gallery/editorial-3.jpg"
                              alt="Magazine Cover"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Magazine Cover</h3>
                             <p class="text-sm opacity-90">Cover story</p>
@@ -601,9 +638,9 @@
                 <div class="grid-item" data-category="editorial">
                     <div class="grid-item-content">
                         <span class="category-badge">Editorial</span>
-                        <img src="assets/gallery/editorial-4.jpg" 
+                        <img src="assets/gallery/editorial-4.jpg"
                              alt="Beauty Editorial"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">Beauty Editorial</h3>
                             <p class="text-sm opacity-90">Close-up beauty</p>
@@ -615,9 +652,9 @@
                 <div class="grid-item" data-category="editorial">
                     <div class="grid-item-content">
                         <span class="category-badge">Editorial</span>
-                        <img src="assets/gallery/editorial-5.jpg" 
+                        <img src="assets/gallery/editorial-5.jpg"
                              alt="High Fashion"
-                             onerror="this.onerror=null; this.src='assets/images/placeholder/placeholder-image.jpg';">
+                             onerror="handleImgError(this)">
                         <div class="grid-item-info">
                             <h3 class="text-lg font-bold">High Fashion</h3>
                             <p class="text-sm opacity-90">Luxury editorial</p>
@@ -630,11 +667,11 @@
             <!-- Loading Spinner -->
             <div class="loading-spinner" id="loading-spinner">
                 <div class="spinner"></div>
-                <p class="mt-4 text-gray-500">Memuat lebih banyak gambar...</p>
+                <p class="mt-4 text-gray-500 text-sm">Memuat lebih banyak gambar...</p>
             </div>
 
             <!-- Load More Button -->
-            <div class="text-center mt-12" id="load-more-container">
+            <div class="text-center mt-10" id="load-more-container">
                 <button class="load-more-btn bg-[#b76e79] hover:bg-[#9e5a63] text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
                     <i class="fa-solid fa-images mr-2"></i>
                     Muat Lebih Banyak
@@ -648,52 +685,44 @@
 
     <!-- Script untuk load komponen -->
     <script src="js/components.js"></script>
-    
+
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Inisialisasi Masonry
-            let masonryInitialized = false;
-            let msnry;
-            let currentItems = 16; // Jumlah item yang ditampilkan awal
-            const itemsPerLoad = 8; // Item yang dimuat setiap klik "Load More"
+        // =============================================
+        // IMAGE ERROR HANDLER
+        // =============================================
+        function handleImgError(img) {
+            const parent = img.parentNode;
+            const placeholder = document.createElement('div');
+            placeholder.className = 'img-placeholder';
+            placeholder.innerHTML = `
+                <div>
+                    <i class="fa-solid fa-image"></i>
+                    <p class="text-sm mt-1">${img.alt || 'Image not available'}</p>
+                </div>
+            `;
+            parent.replaceChild(placeholder, img);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
             const allItems = Array.from(document.querySelectorAll('.grid-item'));
-            
-            // Sembunyikan item yang belum ditampilkan
+            let currentVisible = 16;
+            const itemsPerLoad = 8;
+
+            // Sembunyikan item lewat dari currentVisible
             allItems.forEach((item, index) => {
-                if (index >= currentItems) {
+                if (index >= currentVisible) {
                     item.style.display = 'none';
                 }
             });
 
-            // Fungsi untuk inisialisasi Masonry
-            function initMasonry() {
-                const grid = document.querySelector('.grid-masonry');
-                imagesLoaded(grid, function() {
-                    if (!masonryInitialized) {
-                        msnry = new Masonry(grid, {
-                            itemSelector: '.grid-item',
-                            columnWidth: '.grid-sizer',
-                            percentPosition: true,
-                            transitionDuration: '0.3s',
-                            stagger: 30
-                        });
-                        masonryInitialized = true;
-                    } else {
-                        msnry.layout();
-                    }
-                });
-            }
-
-            // Panggil setelah gambar pertama dimuat
-            setTimeout(initMasonry, 100);
-
-            // Filter Gallery
+            // =============================================
+            // FILTER
+            // =============================================
             const filterButtons = document.querySelectorAll('.filter-btn');
-            const gridContainer = document.querySelector('.grid-masonry');
 
             filterButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    // Update active button
+                button.addEventListener('click', function () {
+                    // Update active state
                     filterButtons.forEach(btn => {
                         btn.classList.remove('active', 'bg-[#b76e79]', 'text-white');
                         btn.classList.add('bg-[#f4dcd6]', 'text-gray-700');
@@ -701,126 +730,91 @@
                     this.classList.add('active', 'bg-[#b76e79]', 'text-white');
                     this.classList.remove('bg-[#f4dcd6]', 'text-gray-700');
 
-                    // Filter items
                     const filterValue = this.getAttribute('data-filter');
-                    let visibleCount = 0;
-                    
+
                     allItems.forEach(item => {
                         if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
-                            item.style.display = 'block';
-                            visibleCount++;
+                            item.style.display = 'inline-block';
                         } else {
                             item.style.display = 'none';
                         }
                     });
 
-                    // Update load more button berdasarkan filter
-                    if (filterValue !== 'all') {
-                        document.getElementById('load-more-container').style.display = 'none';
-                    } else {
-                        document.getElementById('load-more-container').style.display = 'block';
-                    }
-
-                    // Layout ulang masonry setelah filter
-                    setTimeout(() => {
-                        if (msnry) {
-                            msnry.layout();
-                        }
-                    }, 100);
+                    // Sembunyikan load more saat filter aktif selain 'all'
+                    document.getElementById('load-more-container').style.display =
+                        filterValue === 'all' ? 'block' : 'none';
                 });
             });
 
-            // Load More Functionality
+            // =============================================
+            // LOAD MORE
+            // =============================================
             const loadMoreBtn = document.querySelector('.load-more-btn');
             const loadingSpinner = document.getElementById('loading-spinner');
 
-            loadMoreBtn.addEventListener('click', function() {
-                // Tampilkan loading
+            loadMoreBtn.addEventListener('click', function () {
                 loadingSpinner.classList.add('active');
                 this.disabled = true;
                 this.style.opacity = '0.5';
 
-                // Simulasi loading (ganti dengan fetch data real jika ada API)
                 setTimeout(() => {
-                    // Tampilkan item berikutnya
-                    const nextItems = currentItems + itemsPerLoad;
-                    
+                    const nextVisible = currentVisible + itemsPerLoad;
+
                     allItems.forEach((item, index) => {
-                        if (index >= currentItems && index < nextItems) {
-                            item.style.display = 'block';
+                        if (index >= currentVisible && index < nextVisible) {
+                            item.style.display = 'inline-block';
                         }
                     });
 
-                    currentItems = nextItems;
+                    currentVisible = nextVisible;
 
-                    // Sembunyikan button jika semua item sudah ditampilkan
-                    if (currentItems >= allItems.length) {
-                        loadMoreBtn.style.display = 'none';
+                    if (currentVisible >= allItems.length) {
+                        document.getElementById('load-more-container').style.display = 'none';
                     }
 
-                    // Layout ulang masonry
-                    if (msnry) {
-                        msnry.layout();
-                    }
-
-                    // Sembunyikan loading
                     loadingSpinner.classList.remove('active');
                     this.disabled = false;
                     this.style.opacity = '1';
-                }, 1000);
+                }, 800);
             });
 
-            // Image error handling
-            const images = document.querySelectorAll('img');
-            images.forEach(img => {
-                img.addEventListener('error', function() {
-                    console.warn('Gambar gagal dimuat:', this.src);
-                    // Buat placeholder
-                    const parent = this.parentNode;
-                    const placeholder = document.createElement('div');
-                    placeholder.className = 'img-placeholder w-full h-full';
-                    placeholder.innerHTML = `
-                        <div class="text-center">
-                            <i class="fa-solid fa-image"></i>
-                            <p class="mt-2">${this.alt || 'Image not available'}</p>
-                        </div>
-                    `;
-                    parent.replaceChild(placeholder, this);
-                });
-            });
-
-            // Infinite Scroll (opsional)
+            // =============================================
+            // INFINITE SCROLL
+            // =============================================
             let scrollTimeout;
-            window.addEventListener('scroll', function() {
-                if (scrollTimeout) {
-                    clearTimeout(scrollTimeout);
-                }
-                
-                scrollTimeout = setTimeout(function() {
-                    if (loadMoreBtn.style.display !== 'none') {
-                        const scrollPosition = window.innerHeight + window.scrollY;
-                        const threshold = document.documentElement.scrollHeight - 1000;
-                        
-                        if (scrollPosition >= threshold) {
+            window.addEventListener('scroll', function () {
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(function () {
+                    if (
+                        document.getElementById('load-more-container').style.display !== 'none' &&
+                        !loadMoreBtn.disabled
+                    ) {
+                        const scrollPos = window.innerHeight + window.scrollY;
+                        const threshold = document.documentElement.scrollHeight - 800;
+                        if (scrollPos >= threshold) {
                             loadMoreBtn.click();
                         }
                     }
                 }, 200);
             });
 
-            // Update counters (simulasi - bisa diganti dengan data real)
+            // =============================================
+            // UPDATE COUNTERS
+            // =============================================
             function updateCounters() {
-                const weddingCount = document.querySelectorAll('[data-category="wedding"]').length;
-                const preweddingCount = document.querySelectorAll('[data-category="prewedding"]').length;
-                const partyCount = document.querySelectorAll('[data-category="party"]').length;
-                const editorialCount = document.querySelectorAll('[data-category="editorial"]').length;
-                const totalCount = weddingCount + preweddingCount + partyCount + editorialCount;
+                const counts = {
+                    wedding: document.querySelectorAll('[data-category="wedding"]').length,
+                    prewedding: document.querySelectorAll('[data-category="prewedding"]').length,
+                    party: document.querySelectorAll('[data-category="party"]').length,
+                    editorial: document.querySelectorAll('[data-category="editorial"]').length,
+                };
+                const total = Object.values(counts).reduce((a, b) => a + b, 0);
 
-                document.getElementById('count-all').textContent = totalCount;
-                document.getElementById('count-wedding').textContent = weddingCount;
-                document.getElementById('count-prewedding').textContent = preweddingCount;
-                document.getElementById('count-party').textContent = partyCount;
-                document.getElementById('count-editorial').textContent = editorialCount;
+                document.getElementById('count-all').textContent = total;
+                document.getElementById('count-wedding').textContent = counts.wedding;
+                document.getElementById('count-prewedding').textContent = counts.prewedding;
+                document.getElementById('count-party').textContent = counts.party;
+                document.getElementById('count-editorial').textContent = counts.editorial;
             }
 
             updateCounters();
